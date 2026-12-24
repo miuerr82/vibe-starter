@@ -62,7 +62,7 @@ Before making substantive changes to starter behavior, read the relevant source-
 
 # 🧱 Spec Structure
 
-All specifications must be maintained under `/specs/`:
+Starter specifications are maintained in the parent spec repository under `../specs/`, not in this repository:
 
 * project.md
 * glossary.md
@@ -128,9 +128,4 @@ If starter context is incomplete:
 
 # 🧾 Output Preference
 
-When making changes:
-
-1. Spec impact
-2. Files to update
-3. Exact patch
-4. Implementation notes
+After making changes, report the spec impact, the files updated, and any implementation notes the maintainer needs. Do not repeat the patch in the reply; the diff already shows it.
