@@ -109,7 +109,7 @@ collect_targets() {
       ;;
     "")
       list_available_modes
-      read -r -p "請輸入模式編號 [1/2/3]: " selected_mode
+      read -r -p "請輸入模式編號 [1/2/3]: " selected_mode || [[ -n "${selected_mode}" ]] || fail "未取得模式選擇，請指定 single / multiple / all。"
       collect_targets "${selected_mode}"
       return 0
       ;;

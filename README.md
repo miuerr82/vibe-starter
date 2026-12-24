@@ -425,7 +425,7 @@ bash ./vibe-coding/vibe-starter/scripts/sync
    - 若已有 spec，先看與當前工作相關的文件
 
 2. 先規劃，再執行
-   - 先整理本次工作的 `milestone`
+   - 先整理本次工作的 `milestone`；小工作可以只有一個 task，明顯瑣碎的修改不必建立 milestone
    - 再把每個 `milestone` 拆成 `tasks in milestone`
    - milestone 總表放在 `vibe-coding/milestones/index.md`
    - milestone tasks 詳細內容放在 `vibe-coding/milestones/tasks/<milestone-id>.md`
@@ -439,11 +439,12 @@ bash ./vibe-coding/vibe-starter/scripts/sync
    - 若只是純技術性、小範圍、且不改變行為的修改，可先做一致性檢查後直接實作
    - 若會影響需求、物件責任、流程、規則或狀態，先補最小必要 spec
    - 若 spec、文件、實作不一致，先指出並補齊
+   - 尚未確認的 spec 草稿以 `確認狀態：draft` 標示，使用者確認後才移除；完整規則見 `AGENTS.md`
    - spec 明確後再進入實作
 
 4. 工作收尾依固定順序：合併記錄複查 → handoff → commit → push
    - 合併記錄複查：milestone / task 狀態與時間、debt 引用欄位、implementation notes 由 AI 直接寫入；新的 debt、debt waive、技術決策、spec 回寫才需要使用者決定，一次列出逐項 accept / edit / skip，沒有就不提問
-   - handoff：仍有未完成的 milestone / task 時 AI 直接寫，不詢問；全部完成則不寫，除非使用者要求
+   - handoff：本次碰到的 milestone 仍有未完成的 task 時 AI 直接寫，不詢問；都完成則不寫，除非使用者要求
    - handoff 一律寫入 `vibe-coding/handoff/`，檔名為 `<YYYYMMDD>-<人員代號>[-<n>]-<topic>.md`，並包含 `open_debt_summary` 與 `scheduled_debt_summary`
    - commit / push 只在使用者要求或專案規則授權時執行；紀錄與 handoff 要和本次工作放在同一個 commit
    - 不建立空白或佔位條目

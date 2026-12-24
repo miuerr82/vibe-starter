@@ -41,7 +41,7 @@
 
 - status: accepted
 - assistance_mode: designer_requested
-- technical_decision_refs: vibe-coding/specs/decisions.md#application-stack
+- technical_decision_refs: DEC-20260510-alice
 - updated_at: 2026-05-10
 
 ## Visual Direction

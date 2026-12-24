@@ -12,8 +12,9 @@
 
 ## Handoff 觸發時機
 
-- 工作收尾（結束、暫停、切換主題、交由下一次對話或下一位協作者）時，若仍有未完成的 milestone / task（`todo`、`in_progress`、`blocked`）→ **直接寫 handoff，不詢問**
-- 本次碰到的 milestone / task 全部完成 → **不寫 handoff**，除非使用者要求
+- 工作收尾（結束、暫停、切換主題、交由下一次對話或下一位協作者）時，若本次碰到的 milestone 仍有未完成的 task（`todo`、`in_progress`、`blocked`）→ **直接寫 handoff，不詢問**
+- 本次碰到的 milestone 都已完成 → **不寫 handoff**，除非使用者要求
+- 「本次碰到」指這次有處理，或 milestone / task 狀態有變更；沒碰到的 milestone 即使未完成，也不列入判斷
 
 ## 收尾順序（固定）
 
@@ -57,8 +58,8 @@
 
 ### Handoff 觸發時機
 
-- 收尾時仍有未完成的 milestone / task → 直接寫
-- 全部完成 → 不寫，除非使用者要求
+- 收尾時，本次碰到的 milestone 仍有未完成的 task → 直接寫
+- 本次碰到的都已完成 → 不寫，除非使用者要求
 
 ## 空白模板
 
@@ -98,8 +99,8 @@
 
 ### Handoff 觸發時機
 
-- 收尾時仍有未完成的 milestone / task → 直接寫
-- 全部完成 → 不寫，除非使用者要求
+- 收尾時，本次碰到的 milestone 仍有未完成的 task → 直接寫
+- 本次碰到的都已完成 → 不寫，除非使用者要求
 
 ### Handoff 位置
 
