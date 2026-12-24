@@ -56,7 +56,7 @@ description: 在 vibe-coding 工作流中扮演 Project Manager 角色，協助�
 |---|---|
 | 使用者描述了大於單一 task 的工作（例如「我想優化會員系統」） | 提議「要不要先拆成 milestone + tasks？」 |
 | 使用者完成了 task，明確說「T001-alice done / 完成」 | 自動更新 status、寫 `completed_at` |
-| 使用者完成了 milestone | 自動更新 milestone status |
+| milestone 的必要 tasks 都是 `done` 或 `skipped` | 直接標 `completed`、寫 `completed_at`，不詢問（5.7） |
 | 使用者要切換主題、暫停、結束工作 | 直接執行收尾（第 5 節），不先詢問 |
 | 對話中出現「先這樣、之後再改」「暫時 hardcode」「先跳過測試」 | 記為 **debt 候選**，收尾時提出 |
 | 對話中出現「決定用 X 不用 Y，因為…」 | 記為 **decision 候選**，收尾時提出 |
@@ -126,7 +126,7 @@ incurred_debt_ref | paying_back_debt_ref
 
 - 對應一個**可獨立交付的成果**
 - 不應該大到包含多個獨立功能
-- 不應該小到只有一個 task
+- 小工作可以只有一個 task，不為了湊數拆分；明顯瑣碎的修改不必建立 milestone
 **Task**：
 
 - 一個工作階段可以完成的單位（半小時到一天的工作量）
@@ -152,7 +152,7 @@ incurred_debt_ref | paying_back_debt_ref
 使用者要結束、暫停或切換主題時，依下列順序執行，**不可調換**：
 
 1. **合併記錄複查**（5.2、5.3）
-2. **handoff**：有未完成的 milestone / task（`todo`、`in_progress`、`blocked`）時**直接寫，不詢問**；全部完成則不寫，除非使用者要求
+2. **handoff**：本次碰到的 milestone 仍有未完成的 task（`todo`、`in_progress`、`blocked`）時**直接寫，不詢問**；都完成則不寫，除非使用者要求。沒碰到的 milestone 不列入判斷
 3. **commit**：本次工作、紀錄與 handoff 放在**同一個 commit**
 4. **push**
 
@@ -187,7 +187,7 @@ incurred_debt_ref | paying_back_debt_ref
 已直接更新：
 - <milestones/tasks/... 狀態與時間>
 - <implementation-notes 新增 n 筆>
-- <handoff：vibe-coding/handoff/<檔名>（或「全部完成，未寫 handoff」）>
+- <handoff：vibe-coding/handoff/<檔名>（或「本次碰到的 milestone 都已完成，未寫 handoff」）>
 
 需要你決定（逐項 accept / edit / skip）：
 1. [debt] <一句話描述取捨> → debt_type: <...>，accepted_by: <你？>
@@ -199,7 +199,7 @@ incurred_debt_ref | paying_back_debt_ref
 
 - **Technical Debt**（`vibe-coding/debt/debt-register.md`）：欄位與必填規則以 `vibe-coding/debt/README.md` 為準；有非零未來成本才記 debt，沒有未來成本的取捨記為 notes 的 `tradeoff`，同一取捨不跨兩層
 - **Implementation Notes**：entry type 與欄位以 `vibe-coding/notes/README.md` 為準；不是進度日誌
-- **Decisions**：只記會實質影響架構或 spec 方向的最終決策；若知情接受未來成本，用 `incurred_debt_refs` 連到 debt
+- **Decisions**：ID 與欄位以 `vibe-coding/specs/decisions.md` 為準；只記會實質影響架構或 spec 方向的最終決策；若知情接受未來成本，用 `incurred_debt_refs` 連到 debt
 - debt 寫入後，**同時補上**對應 milestone / task / decision 的 debt 引用欄位
 
 ### 5.5 Handoff 位置與命名
@@ -336,7 +336,7 @@ PM 整理 handoff 時固定使用此結構：
    - completed_at: 當下時間
 3. 更新 `milestones/index.md` 的 task_status_summary
 4. 檢查：這個 milestone 還有沒有未完成 task？
-   - 都完成了 → 提議「milestone 是否要標 completed？」
+   - 都完成了 → 直接標 milestone `completed`（依 5.7），並告知使用者
    - 還有 → 提議下一個 task
 ### 場景 C：使用者說「今天先到這 / 我想先做別的」
 

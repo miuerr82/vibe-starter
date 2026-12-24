@@ -18,6 +18,11 @@
 - `task_status_summary` 只能由對應 tasks file 摘要而來，不可取代 tasks file 中的 task 狀態
 - `started_at`、`completed_at` 記錄狀態變更當下的時間，一律用系統指令取得（如 `date '+%Y-%m-%dT%H:%M%z'`、PowerShell `Get-Date -Format 'yyyy-MM-ddTHH:mmzzz'`），格式 `YYYY-MM-DDTHH:MM±HHMM`，不可推估或補填；不記錄工時或期間
 
+## 建立與完成
+
+- 小工作可以只有一個 task，不需為了湊數拆分或併入無關的 milestone；明顯瑣碎的修改（如錯字、格式）不必建立 milestone
+- 必要 tasks 都是 `done` 或 `skipped` 時，AI 直接把 milestone 標為 `completed` 並記錄 `completed_at`，不詢問，收尾時列出
+
 ## Milestone 狀態
 
 - `planned`: 已規劃但尚未開始

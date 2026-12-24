@@ -64,7 +64,7 @@
 
 ## 工作流程
 
-- 開始執行前，先整理計畫，列出 `milestone` 與 `tasks in milestone`，並確認對應 spec、文件與上下文完整
+- 開始執行前，先整理計畫，列出 `milestone` 與 `tasks in milestone`，並確認對應 spec、文件與上下文完整；小工作可以只有一個 task，明顯瑣碎的修改不必建立 milestone
 - milestone 與 task 的欄位、狀態、下一步建議規則與時間格式，依 `vibe-coding/milestones/index.md` 與 `vibe-coding/milestones/tasks/README.md`；`work_order` 決定順序，`manual_pending_task_refs` 只能由使用者手動標記
 - 時間一律用系統指令取得狀態變更當下的時間，不可推估或補填，不記錄工時
 - 動工前先判斷並說明這次修改屬於哪一類（此為 spec-first 的唯一判準，「spec first」一律依此解讀）：
@@ -74,10 +74,11 @@
   - 明顯瑣碎的修改（如錯字、格式）可直接處理，不必說明分類
 - 純討論（釐清、評估、比較需求）不產出正式 spec patch，除非使用者明確要求整理成 spec
 - 使用者明確要求實作某個行為變更時，即視為授權 AI 一併起草最小必要的 spec patch，不需使用者再另外要求「整理成 spec」；草稿在使用者確認前維持 draft / proposed，尚未確定的業務決策應列為待決項交由使用者決定，不可自行補完；草稿確認前，可先實作不牽涉任何待決項的部分
+- spec 草稿要標示：有 ID 標題的項目，在標題下第一行寫 `- 確認狀態：draft`（只改已確認項目的一部分時，寫 `- 確認狀態：draft（待確認：<變更內容>）`）；沒有 ID 標題的檔案，在該行結尾加 `（draft）`；技術決策用自己的 `proposed` 狀態。使用者確認後才可移除標示，沒有標示即視為已確認
 - 每次只處理一個 task
 - 工作收尾（結束、暫停或切換主題）依固定順序：**合併記錄複查 → handoff → commit → push**，不可調換；詳細做法見 `vibe-coding/handoff/README.md`
   - 合併記錄複查：milestone / task 狀態與時間、debt 引用欄位、implementation notes 直接寫入；新的 debt、debt waive、技術決策、spec 回寫需使用者決定，一次列出供逐項 accept / edit / skip，沒有就不提問；收尾時簡短列出直接寫了哪些紀錄
-  - handoff：仍有未完成的 milestone / task 時直接寫，不詢問；全部完成則不寫，除非使用者要求
+  - handoff：本次碰到的 milestone 仍有未完成的 task 時直接寫，不詢問；都完成則不寫，除非使用者要求（沒碰到的 milestone 不列入判斷）
   - commit / push：只在使用者要求或專案規則授權時執行；紀錄與 handoff 要和本次工作放在同一個 commit，不可先 commit / push 再補 handoff
   - 不製造空白或佔位條目；不適用的步驟直接略過
 - 收尾後若仍有未完成的 `tasks in milestone`，再詢問使用者要繼續或停止；全部完成時不強制詢問，可提供下一步建議

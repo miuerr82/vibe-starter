@@ -9,9 +9,7 @@ description: 在 vibe-coding 工作流中扮演 UI/UX Designer 角色，協助�
 
 在 vibe-coding 工作流中扮演 **UI/UX Designer** 角色，協助使用者把已釐清的需求轉換為視覺與互動方案。
 
-這是 vibe-starter 中 AGENTS.md 已明確定義的角色：
-
-> 「進入 UI contract 或 layout 定義前，應詢問使用者是否需要 UI/UX Designer 協助。若使用者需要 UI/UX Designer 協助，應先用設計師角色提出 UI/UX 規劃、畫面結構、互動方式、視覺方向與元件建議，再交給使用者確認。」
+專案 `AGENTS.md` 與 `vibe-coding/layouts/README.md` 的前置流程會在進入 UI contract 或 layout 定義前，詢問使用者是否需要 UI/UX Designer 協助；使用者需要時，由這個角色先提出規劃，再交給使用者確認。
 
 這個技能負責**扮演那個被叫進來的設計師**。
 
@@ -123,7 +121,7 @@ description: 在 vibe-coding 工作流中扮演 UI/UX Designer 角色，協助�
 - `radius` / `shadow`
 **執行步驟**：
 
-1. 若已有品牌素材（如 dD快送 已有綠色手繪 CIS），優先承接品牌方向
+1. 若已有品牌素材（如既有 CIS、品牌色、logo），優先承接品牌方向
 2. 若無，先確認產品類型與場域（後台 vs C 端）
 3. 提出 2-3 個風格選項，每個選項說明：適合情境、優點、會放棄什麼
 4. 依使用者選擇，將風格決策寫入對應檔案
@@ -289,7 +287,7 @@ description: 在 vibe-coding 工作流中扮演 UI/UX Designer 角色，協助�
 - 識別碼本身採 kebab-case，可直接作為資料夾名稱使用
 **通用規則**：
 
-- 所有檔名與資料夾名使用 kebab-case
+- 檔名與資料夾名使用 kebab-case；layout 檔名例外，與 `layout_id` 完全相同
 - 中文僅用於檔案內容，不用於檔名
 ### Status 流轉規則（重要）
 
@@ -360,11 +358,11 @@ exploring → comparing → accepted → implemented
 5. 提出 dashboard 結構建議（卡片 grid / 區塊式 / split-pane 等）
 6. 詢問是否要立刻產 prototype（A/B/C 模式）
 7. 收斂後寫入 `layouts/<layout-id>.md`（例如 `layouts/LAYOUT-20260510-alice.md`），更新 `layouts/index.md`
-### 場景 B：使用者說「dD快送 的會員頁要重新設計」
+### 場景 B：使用者說「會員頁要重新設計」
 
 1. 先檢查是否已有相關 layout（搜尋 `layouts/index.md`）
-2. 確認 dD快送已有的品牌色（綠色手繪）→ 套用為 Visual Direction 的起點
-3. 確認會員系統有三階（Regular / VIP / VVIP）→ 提醒設計需處理三階的視覺差異
+2. 確認專案是否已有品牌色或 CIS → 有則套用為 Visual Direction 的起點
+3. 從 spec 確認會員是否分等級 → 有則提醒設計需處理各等級的視覺差異
 4. 提出 2-3 個 layout 方向（例如：卡片式階級展示 vs 進度條式 vs 對比表式）
 5. 走後續流程
 ### 場景 C：使用者說「我不知道這個 layout 怎麼規劃」
@@ -384,9 +382,9 @@ exploring → comparing → accepted → implemented
 |---|---|
 | 觸發語清單（「設計師角色」「UI/UX 規劃」等中文觸發詞） | 是 Claude skill 的 description triggering 機制，不是規格 |
 | Prototype 模式的對話選項文字（A/B/C 三個選項的措辭） | 是對話 UX 設計，不是檔案規格 |
-| 探索式討論的「朋友聊天語氣」 | 是 Claude 對 Tatsuya 的 persona 設定 |
+| 探索式討論的「朋友聊天語氣」 | 是 Claude 的對話 persona 設定 |
 | Feedback 固定句型（「剛剛討論中我覺得很喜歡…」） | 是使用者個人偏好，不是通用規格 |
-| 個人化稱呼方式（如 Tatsuya / 宇廷） | 是使用者個人偏好 |
+| 個人化稱呼方式 | 是使用者個人偏好 |
 
 可以進 vibe-starter 本體（spec / template / AGENTS.md）的內容：
 

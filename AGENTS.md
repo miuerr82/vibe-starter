@@ -56,13 +56,13 @@ Before making substantive changes to starter behavior, read the relevant source-
 * Keep product-project artifacts inside the product project; only change `vibe-starter` when adjusting reusable starter capability
 * For existing projects, first judge whether the change is a technical-only small change or a behavior-affecting change; only the latter requires minimum necessary spec before implementation
 * If the user does not know how to start, first offer structured starting options before deciding whether project-file inspection is needed
-* At session close, follow the root Session Close Rules order: recording review, handoff, commit, push; the handoff record goes into the same commit as the work, never as a separate commit after push
+* At session close, follow the root Session Close Rules order: recording review, handoff, commit, push; write the handoff record in the parent repository's `../handoff/` before any commit. Because the two repositories cannot share a commit, commit and push `vibe-starter` first, then commit the root spec changes, the handoff record, and the updated submodule pointer together in one parent commit and push it. Commit and push only when the user asks
 
 ---
 
 # 🧱 Spec Structure
 
-All specifications must be maintained under `/specs/`:
+Starter specifications are maintained in the parent spec repository under `../specs/`, not in this repository:
 
 * project.md
 * glossary.md
@@ -93,7 +93,7 @@ When implementing features:
 1. Read the relevant repository root spec under `../specs/`
 2. Read the affected starter files under `README.md`, `templates/`, and `scripts/`
 3. Create a focused plan using the starter behavior being changed
-4. Judge whether the change affects generated behavior, generated files, launcher parity, rules, states, or object responsibility
+4. State whether the change is behavior-affecting or technical-only, judging whether it affects generated behavior, generated files, launcher parity, rules, states, or object responsibility; when uncertain, treat it as behavior-affecting
 5. If it is a technical-only small change with no generated behavior change, implementation may proceed directly after consistency checks
 6. If it affects generated behavior, add or confirm the minimum necessary root spec first, then validate consistency
 7. Implement focused changes across every affected launcher and template, including prototype-layer structure when the change affects visual exploration workflow
@@ -120,17 +120,10 @@ If starter context is incomplete:
    - `我不知道該怎麼開始。` -> `我會先檢查相關檔案，並提供您一些建議。`
 2. If the user selects the third option, inspect relevant project files for context
 3. Otherwise, proceed according to the selected option
-4. Provide suggested starting points when useful
-5. Ask for clarification OR
-6. Propose a minimal starter spec or README/template clarification
+4. If the context is still insufficient, ask for clarification or propose a minimal starter spec or README/template clarification
 
 ---
 
 # 🧾 Output Preference
 
-When making changes:
-
-1. Spec impact
-2. Files to update
-3. Exact patch
-4. Implementation notes
+After making changes, report the spec impact, the files updated, and any implementation notes the maintainer needs. Do not repeat the patch in the reply; the diff already shows it.

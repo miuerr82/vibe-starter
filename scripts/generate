@@ -315,7 +315,7 @@ collect_targets() {
       ;;
     "")
       list_available_modes
-      read -r -p "請輸入模式編號 [1/2/3]: " selected_mode
+      read -r -p "請輸入模式編號 [1/2/3]: " selected_mode || [[ -n "${selected_mode}" ]] || fail "未取得模式選擇，請指定 single / multiple / all。"
       collect_targets "${selected_mode}"
       return 0
       ;;
@@ -368,6 +368,8 @@ main() {
   local mode="${1:-}"
   shift || true
   local selected
+  local targets_output=""
+  local selected_targets=()
 
   ensure_dir "${WORKSPACE_DIR}"
   ensure_dir "${SPECS_DIR}"
@@ -390,10 +392,14 @@ main() {
   ensure_dir "${NOTES_DIR}"
   ensure_dir "${DEBT_DIR}"
 
-  while IFS= read -r selected; do
+  # 先讀完清單再處理，避免覆寫提示的 read 吃掉清單內容
+  targets_output="$(collect_targets "${mode}" "$@")" || exit 1
+  mapfile -t selected_targets <<< "${targets_output}"
+
+  for selected in "${selected_targets[@]}"; do
     [[ -n "${selected}" ]] || continue
     run_generation "${selected}"
-  done < <(collect_targets "${mode}" "$@")
+  done
 
   print_summary "生成完成。已建立、覆寫、略過的檔案如下。" "${GENERATED_SUMMARY[@]}"
 
